@@ -1,0 +1,60 @@
+name = "ResilientGuard"
+description = "Self-healing AI agent framework with infrastructure survival. Automated failovers via TrueFoundry and state persistence via LangGraph."
+version = "1.0.0"
+category = "AI / Machine Learning"
+logo = "https://raw.githubusercontent.com/ResilientGuard/assets/main/logo-square.png"
+
+[[services]]
+name = "resilientguard-frontend"
+type = "app"
+port = 3000
+display_name = "Frontend UI"
+
+[[services]]
+name = "resilientguard-backend"
+type = "app"
+port = 8000
+display_name = "Agent Engine (FastAPI)"
+
+[[services]]
+name = "resilientguard-db"
+type = "database"
+port = 5432
+display_name = "PostgreSQL State Store"
+
+[[services]]
+name = "resilientguard-redis"
+type = "database"
+port = 6379
+display_name = "Redis Cache"
+
+[[variables]]
+name = "TRUEFOUNDRY_API_KEY"
+description = "API Key for TrueFoundry AI Gateway (required for infrastructure survival)"
+required = true
+type = "password"
+
+[[variables]]
+name = "LANGCHAIN_API_KEY"
+description = "LangChain API Key for tracing and observability"
+required = false
+type = "password"
+
+[[variables]]
+name = "POSTGRES_USER"
+description = "Database user"
+default = "dokploy"
+required = true
+
+[[variables]]
+name = "POSTGRES_PASSWORD"
+description = "Database password"
+default = "dokploy_password"
+required = true
+type = "password"
+
+[[variables]]
+name = "POSTGRES_DB"
+description = "Database name"
+default = "resilientguard"
+required = true

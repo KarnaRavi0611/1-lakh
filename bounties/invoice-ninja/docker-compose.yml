@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  invoiceninja-app:
+    image: invoiceninja/invoiceninja:5
+    container_name: invoiceninja-app
+    restart: always
+    environment:
+      - APP_URL=${APP_URL}
+      - APP_KEY=${APP_KEY}
+      - DB_TYPE=mysql
+      - DB_STRICT=false
+      - DB_HOST=invoiceninja-db
+      - DB_DATABASE=${MYSQL_DATABASE:-ninja}
+      - DB_USERNAME=${MYSQL_USER:-ninja}
+      - DB_PASSWORD=${MYSQL_PASSWORD:-ninja_password}
+      - REDIS_HOST=invoiceninja-redis
+      - SNAPP_PDF_GENERATOR_HOST=http://invoiceninja-app:8000
+    depends_on:
+      invoiceninja-db:
+        condition: service_healthy
+      invoiceninja-redis:
+        condition: service_started
+    networks:
+      - dokploy-network
+
+  invoiceninja-db:
+    image: mariadb:10.6
+    container_name: invoiceninja-db
+    restart: always
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-ninja_root_password}
+      - MYSQL_DATABASE=${MYSQL_DATABASE:-ninja}
+      - MYSQL_USER=${MYSQL_USER:-ninja}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:-ninja_password}
+    volumes:
+      - invoiceninja_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - dokploy-network
+
+  invoiceninja-redis:
+    image: redis:alpine
+    container_name: invoiceninja-redis
+    restart: always
+    networks:
+      - dokploy-network
+
+networks:
+  dokploy-network:
+    external: true
+
+volumes:
+  invoiceninja_mysql_data:

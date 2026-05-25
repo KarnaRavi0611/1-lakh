@@ -1,0 +1,15 @@
+{
+  "name": "Invoice Ninja",
+  "slug": "invoice-ninja",
+  "description": "The open-source invoicing platform for small businesses. Features time tracking, expense management, and professional invoicing.",
+  "type": "template",
+  "version": "5.0.0",
+  "author": "Invoice Ninja Team",
+  "repository": "https://github.com/invoiceninja/invoiceninja",
+  "website": "https://www.invoiceninja.org",
+  "tags": ["Fintech", "Invoicing", "Billing", "SaaS", "Self-Hosted"],
+  "screenshots": [
+    "https://raw.githubusercontent.com/invoiceninja/invoiceninja/v5-development/public/images/dashboard.png"
+  ],
+  "icon": "https://raw.githubusercontent.com/invoiceninja/invoiceninja/v5-development/public/favicon.ico"
+}

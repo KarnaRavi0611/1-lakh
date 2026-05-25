@@ -1,0 +1,23 @@
+apiVersion: truefoundry.com/v1
+kind: Service
+metadata:
+  name: resilient-guard-backend
+  project: resilient-agent-hackathon
+spec:
+  image:
+    image_url: resilient-guard-backend:latest # Replace with actual image registry URL
+    build:
+      context: .
+      dockerfile: Dockerfile
+  ports:
+    - port: 8000
+      host: resilient-guard.your-domain.com # Replace with your domain
+  env:
+    OPENAI_API_KEY:
+      from_secret: openai-api-key
+    ANTHROPIC_API_KEY:
+      from_secret: anthropic-api-key
+  resources:
+    cpu_limit: 0.5
+    memory_limit: 512Mi
+  replicas: 1

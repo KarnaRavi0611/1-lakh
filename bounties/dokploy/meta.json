@@ -1,0 +1,15 @@
+{
+  "name": "ResilientGuard",
+  "slug": "resilientguard",
+  "description": "The production-grade agentic architecture designed for infrastructure survival. Built with TrueFoundry and LangGraph.",
+  "type": "template",
+  "version": "1.0.0",
+  "author": "ResilientGuard Team",
+  "repository": "https://github.com/ResilientGuard/resilientguard",
+  "website": "https://resilientguard.ai",
+  "tags": ["AI", "Agents", "LangGraph", "TrueFoundry", "Reliability"],
+  "screenshots": [
+    "https://raw.githubusercontent.com/ResilientGuard/assets/main/dashboard.png"
+  ],
+  "icon": "https://raw.githubusercontent.com/ResilientGuard/assets/main/logo.png"
+}

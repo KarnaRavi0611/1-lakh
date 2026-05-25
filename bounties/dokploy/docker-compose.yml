@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  resilientguard-backend:
+    image: resilientguard/backend:latest
+    container_name: resilientguard-backend
+    restart: always
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@resilientguard-db:5432/${POSTGRES_DB}
+      - REDIS_URL=redis://resilientguard-redis:6379
+      - TRUEFOUNDRY_API_KEY=${TRUEFOUNDRY_API_KEY}
+      - LANGCHAIN_TRACING_V2=true
+      - LANGCHAIN_API_KEY=${LANGCHAIN_API_KEY}
+    depends_on:
+      resilientguard-db:
+        condition: service_healthy
+      resilientguard-redis:
+        condition: service_started
+    networks:
+      - dokploy-network
+
+  resilientguard-frontend:
+    image: resilientguard/frontend:latest
+    container_name: resilientguard-frontend
+    restart: always
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://resilientguard-backend:8000
+    depends_on:
+      - resilientguard-backend
+    networks:
+      - dokploy-network
+
+  resilientguard-db:
+    image: postgres:15-alpine
+    container_name: resilientguard-db
+    restart: always
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-dokploy}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-dokploy_password}
+      - POSTGRES_DB=${POSTGRES_DB:-resilientguard}
+    volumes:
+      - resilientguard_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - dokploy-network
+
+  resilientguard-redis:
+    image: redis:7-alpine
+    container_name: resilientguard-redis
+    restart: always
+    volumes:
+      - resilientguard_redis_data:/data
+    networks:
+      - dokploy-network
+
+networks:
+  dokploy-network:
+    external: true
+
+volumes:
+  resilientguard_pgdata:
+  resilientguard_redis_data:

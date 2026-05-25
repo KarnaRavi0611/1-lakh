@@ -1,0 +1,60 @@
+name = "Invoice Ninja"
+description = "Professional invoicing, time-tracking and expense management for freelancers and small businesses."
+version = "5.0.0"
+category = "Finance / SaaS"
+logo = "https://raw.githubusercontent.com/invoiceninja/invoiceninja/v5-development/public/favicon.ico"
+
+[[services]]
+name = "invoiceninja-app"
+type = "app"
+port = 8000
+display_name = "Invoice Ninja App"
+
+[[services]]
+name = "invoiceninja-db"
+type = "database"
+port = 3306
+display_name = "MariaDB Database"
+
+[[services]]
+name = "invoiceninja-redis"
+type = "database"
+port = 6379
+display_name = "Redis Cache"
+
+[[variables]]
+name = "APP_URL"
+description = "The public URL where your instance will be hosted (e.g., https://invoices.example.com)"
+required = true
+
+[[variables]]
+name = "APP_KEY"
+description = "Application key (Base64 encoded 32-byte string). Run 'php artisan key:generate --show' to generate one."
+required = true
+type = "password"
+
+[[variables]]
+name = "MYSQL_ROOT_PASSWORD"
+description = "MariaDB root password"
+default = "ninja_root_password"
+required = true
+type = "password"
+
+[[variables]]
+name = "MYSQL_DATABASE"
+description = "MariaDB database name"
+default = "ninja"
+required = true
+
+[[variables]]
+name = "MYSQL_USER"
+description = "MariaDB user"
+default = "ninja"
+required = true
+
+[[variables]]
+name = "MYSQL_PASSWORD"
+description = "MariaDB password"
+default = "ninja_password"
+required = true
+type = "password"
